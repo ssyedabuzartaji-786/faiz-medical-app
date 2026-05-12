@@ -4,200 +4,373 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Faiz Medical Store</title>
-    <script src="jsdelivr.net"></script>
+    <!-- Direct Manual Styling for Light Blue & White Theme -->
+    <style>
+        body { margin: 0; font-family: system-ui, sans-serif; background-color: #ffffff; color: #334155; }
+        .app-wrapper { max-w: 450px; margin: 0 auto; min-height: 100vh; background: #ffffff; display: flex; flex-direction: column; position: relative; border-left: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        .app-header { background-color: #e0f2fe; color: #0369a1; padding: 16px; text-align: center; border-bottom: 2px solid #bae6fd; }
+        .app-header h1 { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: 2px; }
+        .app-header p { margin: 2px 0 0 0; font-size: 10px; font-weight: 700; color: #0284c7; letter-spacing: 1px; }
+        .main-content { flex: 1; padding: 20px; display: flex; flex-direction: column; align-items: center; background-color: #ffffff; }
+        .hidden { display: none !important; }
+    </style>
 </head>
-<body class="bg-white text-slate-800 font-sans">
-    <div class="max-w-md mx-auto min-h-screen border-x border-slate-200 flex flex-col justify-between">
-        
-        <!-- HEADER START -->
-        <header class="bg-sky-100 text-sky-800 p-4 text-center border-b border-sky-200 shadow-sm">
-            <h1 class="text-xl font-black tracking-widest uppercase">FAIZ MEDICAL STORE</h1>
-            <p class="text-[10px] font-bold tracking-wider text-sky-600 mt-0.5">LOYALTY & REWARDS APP</p>
+<body>
+    <div class="app-wrapper">
+        <header class="app-header">
+            <h1>FAIZ MEDICAL STORE</h1>
+            <p>LOYALTY & REWARDS APP</p>
         </header>
-        <!-- HEADER END -->
-                <!-- MAIN CONTENT AREA START -->
-        <main class="flex-1 p-6 flex flex-col items-center justify-center text-center">
-            
-            <!-- LOGIN SCREEN (Light Blue & White Theme) -->
-            <div id="loginScreen" class="w-full max-w-sm bg-slate-50 border border-sky-100 rounded-3xl p-6 shadow-sm flex flex-col items-center">
-                <!-- Lock Icon Background -->
-                <div class="w-20 h-20 bg-sky-50 rounded-full flex items-center justify-center mb-5 border border-sky-100">
-                    <svg class="w-10 h-10 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 2 0 002-2v-6a2 2 2 0 00-2-2H6a2 2 2 0 00-2 2v6a2 2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                </div>
-                
-                <h2 class="text-xl font-black text-slate-800 tracking-tight">FAIZ LOYALTY PROGRAM</h2>
-                <p class="text-xs text-slate-400 mt-1 mb-6 max-w-[240px]">Apne points jodna aur smartphone/laptop gifts jeetne ke liye sign in karein.</p>
-                
-                <!-- Google Login Button (Rounded & Sleek) -->
-                <button id="googleLoginBtn" class="w-full flex items-center justify-center gap-3 bg-white border border-slate-200 text-slate-700 font-bold py-3.5 px-4 rounded-2xl shadow-sm hover:bg-slate-50 active:scale-95 transition-all text-sm">
-                    <img src="gstatic.com" alt="Google" class="w-5 h-5">
+        <main class="main-content">
+                        <!-- 1. LOGIN SCREEN -->
+            <div id="loginScreen" style="width: 100%; max-width: 340px; margin: auto 0; text-align: center; padding: 24px; background: #f8fafc; border: 1px solid #e0f2fe; border-radius: 24px; box-sizing: border-box;">
+                <div style="width: 70px; height: 70px; background: #e0f2fe; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px auto; font-size: 28px;">🔐</div>
+                <h2 style="margin: 0; font-size: 20px; font-weight: 900; color: #1e293b;">FAIZ LOYALTY</h2>
+                <p style="margin: 6px 0 24px 0; font-size: 12px; color: #64748b;">Gifts jeetne aur points jma krne ke liye login karein.</p>
+                <button id="googleLoginBtn" style="width: 100%; background: #ffffff; border: 1px solid #cbd5e1; color: #334155; font-weight: 700; padding: 12px; border-radius: 16px; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
                     Continue with Google
                 </button>
             </div>
-                        <!-- CUSTOMER DASHBOARD (Hidden by Default) -->
-            <div id="customerScreen" class="hidden space-y-6 w-full">
-                <!-- Points Card: Sky Blue Gradient -->
-                <div class="bg-gradient-to-br from-sky-400 to-sky-600 text-white rounded-3xl p-6 shadow-lg shadow-sky-100 relative overflow-hidden text-left">
-                    <p class="text-xs uppercase font-semibold tracking-wider text-sky-100 mb-1">Your Total Balance</p>
-                    <div class="flex items-baseline gap-2 mb-4">
-                        <span id="customerPoints" class="text-5xl font-black tracking-tight">0</span>
-                        <span class="text-lg font-medium text-sky-100">Points</span>
+
+            <!-- 2. CUSTOMER DASHBOARD -->
+            <div id="customerScreen" class="hidden" style="width: 100%;">
+                <!-- Points Card -->
+                <div style="background: linear-gradient(135deg, #38bdf8, #0284c7); color: #ffffff; border-radius: 24px; padding: 24px; text-align: left; box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.2);">
+                    <p style="margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #e0f2fe;">Your Total Balance</p>
+                    <div style="margin: 8px 0 16px 0; display: flex; align-items: baseline; gap: 6px;">
+                        <span id="customerPoints" style="font-size: 44px; font-weight: 900;">0</span>
+                        <span style="font-size: 16px; color: #e0f2fe;">Points</span>
                     </div>
-                    <div class="border-t border-sky-300/40 pt-3 flex justify-between text-xs text-sky-100">
+                    <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 12px; display: flex; justify-content: space-between; font-size: 12px; color: #e0f2fe;">
                         <span id="customerName">Loading...</span>
                         <span id="customerEmail">loading@gmail.com</span>
                     </div>
                 </div>
 
-                <!-- QR Code Block for Scanning -->
-                <div class="bg-slate-50 border border-slate-100 rounded-2xl p-6 text-center shadow-inner">
-                    <p class="text-sm font-bold text-slate-700 mb-4">Show this Barcode to Owner</p>
-                    <div class="bg-white p-4 inline-block rounded-xl shadow-sm mx-auto border border-slate-200">
-                        <div id="qrcode" class="w-48 h-48 bg-slate-100 flex items-center justify-center rounded-lg border-2 border-dashed border-slate-300 text-slate-400 font-bold text-xs">
-                            [ Barcode Display Area ]
-                        </div>
+                <!-- Barcode Display -->
+                <div style="background: #f8fafc; border: 1px solid #f1f5f9; border-radius: 20px; padding: 20px; text-align: center; margin-top: 20px;">
+                    <p style="margin: 0 0 12px 0; font-size: 13px; font-weight: 700; color: #475569;">Show this Barcode to Owner</p>
+                    <div style="background: #ffffff; padding: 16px; display: inline-block; border-radius: 16px; border: 1px solid #e2e8f0; font-size: 12px; font-weight: 700; color: #94a3b8;">
+                        [ Unique Barcode Area ]
                     </div>
-                    <p id="barcodeIdText" class="text-xs font-mono text-slate-400 mt-3 tracking-widest">ID: FAIZ-XXXXX</p>
+                    <p id="barcodeIdText" style="margin: 10px 0 0 0; font-family: monospace; font-size: 12px; color: #94a3b8; letter-spacing: 2px;">ID: FAIZ-XXXXX</p>
                 </div>
 
-                <!-- Active Milestones Progress -->
-                <div class="space-y-4 text-left">
-                    <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">Active Targets</h3>
+                <!-- Active Targets -->
+                <div style="margin-top: 24px; text-align: left;">
+                    <h3 style="margin: 0 0 12px 0; font-size: 14px; font-weight: 900; color: #1e293b;">Active Targets</h3>
                     
-                    <!-- Smartphone: 5000 Pts -->
-                    <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm">
-                        <div class="flex justify-between items-center mb-2">
+                    <!-- Smartphone -->
+                    <div style="background: #ffffff; border: 1px solid #f1f5f9; border-radius: 16px; padding: 16px; margin-bottom: 12px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                             <div>
-                                <h4 class="font-bold text-slate-800 text-sm">₹15,000 Smartphone</h4>
-                                <p class="text-xs text-slate-400">Target: <span id="targetPhoneText">5000</span> pts</p>
+                                <h4 style="margin: 0; font-size: 13px; font-weight: 700; color: #1e293b;">₹15,000 Smartphone</h4>
+                                <p style="margin: 2px 0 0 0; font-size: 11px; color: #94a3b8;">Target: 5000 pts</p>
                             </div>
-                            <span id="phoneStatus" class="text-xs font-bold bg-amber-50 text-amber-600 px-2.5 py-1 rounded-full">In Progress</span>
+                            <span style="font-size: 10px; font-weight: 700; background: #fffbeb; color: #b45309; padding: 4px 8px; border-radius: 12px;">In Progress</span>
                         </div>
-                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                            <div id="phoneProgress" class="bg-sky-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        <div style="width: 100%; background: #f1f5f9; height: 8px; border-radius: 10px; overflow: hidden;">
+                            <div style="background: #0284c7; width: 0%; height: 100%;"></div>
                         </div>
                     </div>
 
-                    <!-- Laptop: 10000 Pts -->
-                    <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm">
-                        <div class="flex justify-between items-center mb-2">
+                    <!-- Laptop -->
+                    <div style="background: #ffffff; border: 1px solid #f1f5f9; border-radius: 16px; padding: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                             <div>
-                                <h4 class="font-bold text-slate-800 text-sm">₹25,000 Laptop</h4>
-                                <p class="text-xs text-slate-400">Target: <span id="targetLaptopText">10000</span> pts</p>
+                                <h4 style="margin: 0; font-size: 13px; font-weight: 700; color: #1e293b;">₹25,000 Laptop</h4>
+                                <p style="margin: 2px 0 0 0; font-size: 11px; color: #94a3b8;">Target: 10000 pts</p>
                             </div>
-                            <span id="laptopStatus" class="text-xs font-bold bg-slate-100 text-slate-400 px-2.5 py-1 rounded-full">Locked</span>
+                            <span style="font-size: 10px; font-weight: 700; background: #f1f5f9; color: #94a3b8; padding: 4px 8px; border-radius: 12px;">Locked</span>
                         </div>
-                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                            <div id="laptopProgress" class="bg-slate-300 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        <div style="width: 100%; background: #f1f5f9; height: 8px; border-radius: 10px; overflow: hidden;">
+                            <div style="background: #cbd5e1; width: 0%; height: 100%;"></div>
                         </div>
                     </div>
                 </div>
-            </div>
-                        <!-- OWNER DASHBOARD (Hidden by Default) -->
-            <div id="ownerScreen" class="hidden space-y-6 w-full">
+                                    </div>
+                                                <!-- 3. OWNER DASHBOARD -->
+            <div id="ownerScreen" class="hidden" style="width: 100%; margin-top: 10px;">
                 <!-- Admin Header Banner -->
-                <div class="bg-slate-950 text-white rounded-3xl p-5 shadow-lg flex justify-between items-center text-left">
-                    <div>
-                        <h2 class="text-base font-black tracking-wide">Owner Admin Panel</h2>
-                        <p class="text-[10px] text-slate-400">Faiz Medical Management System</p>
+                <div style="background: #0f172a; color: #ffffff; border-radius: 20px; padding: 16px; text-align: left; margin-bottom: 20px;">
+                    <h2 style="margin: 0; font-size: 16px; font-weight: 900; letter-spacing: 0.5px;">Owner Admin Panel</h2>
+                    <p style="margin: 2px 0 0 0; font-size: 10px; color: #94a3b8;">Faiz Medical Management System</p>
+                </div>
+
+                <!-- ADD NEW ADMIN CONTROL (Aapki Demand) -->
+                <div style="background: #fff7ed; border: 1px solid #ffedd5; border-radius: 20px; padding: 16px; text-align: left; margin-bottom: 20px;">
+                    <h3 style="margin: 0 0 10px 0; font-size: 12px; font-weight: 900; color: #c2410c; text-transform: uppercase; letter-spacing: 0.5px;">➕ Add Store Admin / Helper</h3>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="email" id="newAdminEmail" style="flex: 1; border: 1px solid #cbd5e1; background: #ffffff; border-radius: 12px; padding: 10px; font-size: 12px; outline: none;" placeholder="Enter helper's Gmail">
+                        <button id="addAdminBtn" style="background: #ea580c; color: #ffffff; font-weight: 700; border: none; padding: 0 16px; border-radius: 12px; font-size: 12px; cursor: pointer;">Add</button>
                     </div>
+                    <p style="margin: 6px 0 0 0; font-size: 10px; color: #9a3412;">Note: Yahan jiski Gmail dalenge, wo aapka scanner use kar payega.</p>
                 </div>
 
                 <!-- Scanner & Bill Processing Unit -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4 text-left">
-                    <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Scan Customer Barcode</h3>
+                <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 16px; text-align: left; margin-bottom: 20px;">
+                    <h3 style="margin: 0 0 12px 0; font-size: 12px; font-weight: 800; color: #334155; text-transform: uppercase;">Scan Customer Barcode</h3>
                     
-                    <!-- Digital Scanner Interface UI -->
-                    <div class="w-full h-40 bg-slate-900 rounded-xl flex flex-col items-center justify-center relative overflow-hidden text-white border border-slate-800">
-                        <span class="text-[11px] text-slate-400 font-medium">Camera Interface Ready</span>
-                        <div class="absolute left-0 right-0 top-1/2 h-0.5 bg-sky-400 shadow-md shadow-sky-400 animate-pulse"></div>
+                    <!-- Scanner UI -->
+                    <div style="width: 100%; height: 140px; background: #020617; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; color: #ffffff;">
+                        <span style="font-size: 11px; color: #94a3b8;">Camera Interface Ready</span>
+                        <div style="position: absolute; left: 0; right: 0; width: 100%; height: 2px; background: #38bdf8; box-shadow: 0 0 8px #38bdf8;"></div>
                     </div>
 
-                    <!-- Manual Entries -->
-                    <div class="space-y-3">
-                        <div>
-                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Customer Barcode ID</label>
-                            <input type="text" id="scanInput" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3 py-2.5 text-xs font-mono focus:outline-none focus:border-sky-500" placeholder="Scan or enter identifier">
+                    <!-- Entries -->
+                    <div style="margin-top: 16px;">
+                        <div style="margin-bottom: 12px;">
+                            <label style="display: block; font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 4px;">Customer Barcode ID / Email</label>
+                            <input type="text" id="scanInput" style="width: 100%; box-sizing: border-box; border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 12px; padding: 10px; font-size: 12px; font-family: monospace;" placeholder="Scan or type identifier">
                         </div>
-                        <div>
-                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Purchase Amount (₹)</label>
-                            <input type="number" id="amountInput" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3 py-2.5 text-xs font-bold focus:outline-none focus:border-sky-500" placeholder="E.g. 200 or 1000">
+                        <div style="margin-bottom: 16px;">
+                            <label style="display: block; font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 4px;">Purchase Amount (₹)</label>
+                            <input type="number" id="amountInput" style="width: 100%; box-sizing: border-box; border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 12px; padding: 10px; font-size: 12px; font-weight: 700;" placeholder="E.g. 200 or 1000">
                         </div>
-                        <button id="addPointsBtn" class="w-full bg-sky-500 text-white font-bold py-3 rounded-xl shadow-md text-xs hover:bg-sky-600 active:scale-95 transition-all">
+                        <button id="addPointsBtn" style="width: 100%; background: #0284c7; color: #ffffff; font-weight: 700; border: none; padding: 12px; border-radius: 12px; font-size: 13px; cursor: pointer;">
                             Add Points & Update Database
                         </button>
                     </div>
                 </div>
 
-                <!-- Rewards Configuration Panel -->
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4 text-left">
-                    <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Modify Reward System Config</h3>
-                    <div class="grid grid-cols-2 gap-3">
+                <!-- Global Configuration System -->
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 20px; padding: 16px; text-align: left;">
+                    <h3 style="margin: 0 0 12px 0; font-size: 12px; font-weight: 800; color: #334155; text-transform: uppercase;">Modify Reward System Config</h3>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;">
                         <div>
-                            <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Pts for ₹200</label>
-                            <input type="number" id="config200" class="w-full bg-white border border-slate-200 rounded-xl p-2 text-xs font-black text-center" value="10">
+                            <label style="display: block; font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 2px;">Pts for ₹200</label>
+                            <input type="number" id="config200" style="width: 100%; box-sizing: border-box; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px; font-size: 12px; font-weight: 900; text-align: center;" value="10">
                         </div>
                         <div>
-                            <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Pts for ₹1000</label>
-                            <input type="number" id="config1000" class="w-full bg-white border border-slate-200 rounded-xl p-2 text-xs font-black text-center" value="100">
+                            <label style="display: block; font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 2px;">Pts for ₹1000</label>
+                            <input type="number" id="config1000" style="width: 100%; box-sizing: border-box; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px; font-size: 12px; font-weight: 900; text-align: center;" value="100">
                         </div>
                         <div>
-                            <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Phone Target</label>
-                            <input type="number" id="configPhone" class="w-full bg-white border border-slate-200 rounded-xl p-2 text-xs font-black text-center" value="5000">
+                            <label style="display: block; font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 2px;">Phone Target</label>
+                            <input type="number" id="configPhone" style="width: 100%; box-sizing: border-box; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px; font-size: 12px; font-weight: 900; text-align: center;" value="5000">
                         </div>
                         <div>
-                            <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Laptop Target</label>
-                            <input type="number" id="configLaptop" class="w-full bg-white border border-slate-200 rounded-xl p-2 text-xs font-black text-center" value="10000">
+                            <label style="display: block; font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 2px;">Laptop Target</label>
+                            <input type="number" id="configLaptop" style="width: 100%; box-sizing: border-box; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px; font-size: 12px; font-weight: 900; text-align: center;" value="10000">
                         </div>
                     </div>
-                    <button id="saveConfigBtn" class="w-full bg-slate-900 text-white font-bold py-2 rounded-xl text-xs hover:bg-slate-800 active:scale-95 transition-all">
-                        Update Target System
+                    <button id="saveConfigBtn" style="width: 100%; background: #0f172a; color: #ffffff; font-weight: 700; border: none; padding: 10px; border-radius: 12px; font-size: 12px; cursor: pointer;">
+                        Update Global Settings
                     </button>
                 </div>
-            </div>
+                            </div>
+            <!-- 4. BOTTOM NAVIGATION BAR FOR ADMIN PANEL -->
+        <div style="position: fixed; bottom: 0; left: 0; width: 100%; background: #ffffff; border-top: 1px solid #e0e8f0; display: flex; justify-content: space-around; padding: 10px 0; z-index: 1000;">
+            <button onclick="switchAdminTab('billing')" style="background: none; border: none; color: #01f72a; font-weight: 700; font-size: 12px; cursor: pointer;">Billing / Scan</button>
+            <button onclick="switchAdminTab('settings')" style="background: none; border: none; color: #64748b; font-weight: 700; font-size: 12px; cursor: pointer;">Global Settings</button>
+            <button onclick="logoutAdmin()" style="background: none; border: none; color: #ef4444; font-weight: 700; font-size: 12px; cursor: pointer;">Logout</button>
+        </div>
+    </div> <!-- Close OwnerScreen Div -->
 
-        </main>
+    <!-- ==========================================
+         CORE JAVASCRIPT LOGIC (POINTS ENGINE)
+         ========================================== -->
+    <script>
+        // Default Configuration (Global Settings)
+        let config = {
+            points200: 10,
+            points1000: 100,
+            phoneTarget: 5000,
+            laptopTarget: 10000
+        };
 
-        <!-- Navigation Footer (Sticky Bottom) -->
-        <footer id="appNavbar" class="hidden border-t border-slate-200 grid grid-cols-2 text-center py-2 bg-slate-50">
-            <button id="navTab1" class="text-sky-600 font-bold text-xs flex flex-col items-center gap-0.5">
-                <span class="text-sm">👤</span>
-                <span>Customer Space</span>
+        // Mock Database (Real project me ise Firebase Firestore se connect karein)
+        let customerDatabase = JSON.parse(localStorage.getItem('faiz_medical_db')) || {};
+
+        // 1. SAVE GLOBAL CONFIGURATION (ADMIN PANEL)
+        document.getElementById('saveConfigBtn').addEventListener('click', () => {
+            const p200 = parseInt(document.getElementById('config200').value) || 10;
+            const p1000 = parseInt(document.getElementById('config1000').value) || 100;
+            const phoneT = parseInt(document.getElementById('configPhone').value) || 5000;
+            const laptopT = parseInt(document.getElementById('configLaptop').value) || 10000;
+
+            config = { points200: p200, points1000: p1000, phoneTarget: phoneT, laptopTarget: laptopT };
+            alert("✅ Global Configuration Updated Successfully!");
+        });
+
+        // 2. SCANNER & POINTS CALCULATION SYSTEM
+        document.getElementById('addPointsBtn').addEventListener('click', () => {
+            const customerId = document.getElementById('scanInput').value.trim();
+            const amount = parseInt(document.getElementById('amountInput').value) || 0;
+
+            if (!customerId) {
+                alert("❌ Please enter or scan a Customer Barcode ID!");
+                return;
+            }
+            if (amount <= 0) {
+                alert("❌ Please enter a valid Purchase Amount!");
+                return;
+            }
+
+            // Points Calculation Engine Logic
+            let pointsFrom1000 = Math.floor(amount / 1000) * config.points1000;
+            let remainingAmount = amount % 1000;
+            let pointsFrom200 = Math.floor(remainingAmount / 200) * config.points200;
+            let totalPointsGenerated = pointsFrom1000 + pointsFrom200;
+
+            // Database Update Logic
+            if (!customerDatabase[customerId]) {
+                // Agar naya customer hai to automatic profile create hogi
+                customerDatabase[customerId] = {
+                    points: 0,
+                    history: []
+                };
+            }
+
+            // Old points me naye points add karein
+            customerDatabase[customerId].points += totalPointsGenerated;
+            customerDatabase[customerId].history.push({
+                date: new Date().toLocaleDateString(),
+                amount: amount,
+                pointsAdded: totalPointsGenerated
+            });
+
+            // Save to LocalStorage
+            localStorage.setItem('faiz_medical_db', JSON.stringify(customerDatabase));
+
+            // 3. TARGET COMPLETION ALERT SYSTEM
+            let currentPoints = customerDatabase[customerId].points;
+            let alertMessage = `✅ Success! Added ${totalPointsGenerated} points.\nTotal Points: ${currentPoints}`;
+
+            if (currentPoints >= config.laptopTarget) {
+                alertMessage += `\n\n🎉 TARGET ACHIEVED! This customer is eligible for a LAPTOP (₹25,000)!`;
+            } else if (currentPoints >= config.phoneTarget) {
+                alertMessage += `\n\n🎉 TARGET ACHIEVED! This customer is eligible for a SMARTPHONE (₹15,000)!`;
+            }
+
+            alert(alertMessage);
+
+            // Inputs Reset karein next scan ke liye
+            document.getElementById('scanInput').value = "";
+            document.getElementById('amountInput').value = "";
+        });
+
+        // Tab Switching Logic (Admin Panel UI Control)
+        function switchAdminTab(tabName) {
+            // Aapke UI divs ko hide/show karne ke liye logic
+            console.log("Switched to Admin Tab: " + tabName);
+        }
+
+        function logoutAdmin() {
+            document.getElementById('ownerScreen').style.display = 'none';
+            alert("Logged out from Admin Dashboard.");
+        }
+<!-- ==========================================
+     5. CUSTOMER INTERFACE SCREEN (LIGHT BLUE & WHITE)
+     ========================================== -->
+<div id="customerScreen" style="width: 100%; max-width: 450px; margin: 0 auto; background: #F0F7FF; min-height: 100vh; padding: 20px; font-family: sans-serif; box-sizing: border-box;">
+    
+    <!-- Customer Header & Profile -->
+    <div style="background: #ffffff; border-radius: 20px; padding: 20px; box-shadow: 0 4px 15px rgba(227,242,253,0.5); text-align: center; margin-bottom: 20px;">
+        <h2 style="color: #0F172A; margin: 0 0 5px 0; font-size: 20px; font-weight: 800;">FAIZ MEDICAL STORE</h2>
+        <p style="color: #64748B; margin: 0; font-size: 12px; letter-spacing: 1px;">LOYALTY MEMBER APP</p>
+        
+        <!-- Google Sign-In Trigger -->
+        <div id="googleAuthContainer" style="margin-top: 20px;">
+            <button id="googleLoginBtn" style="background: #ffffff; color: #1E293B; border: 1px solid #CBD5E1; padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 14px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;">
+                <img src="cloudflare.com" style="width: 18px; height: 18px;" alt="G">
+                Sign in with Google Account
             </button>
-            <button id="navTab2" class="text-slate-400 font-medium text-xs flex flex-col items-center gap-0.5">
-                <span class="text-sm">⚙️</span>
-                <span>Owner Panel</span>
-            </button>
-        </footer>
+        </div>
 
+        <!-- Logged In User Profile -->
+        <div id="customerProfileArea" style="display: none; margin-top: 15px; border-top: 1px solid #F1F5F9; padding-top: 15px;">
+            <p style="margin: 0; font-weight: 700; color: #1E293B;" id="customerWelcomeName">Welcome, Guest</p>
+            <p style="margin: 3px 0 0 0; font-size: 11px; color: #94A3B8;" id="customerEmailText">user@gmail.com</p>
+        </div>
     </div>
 
-    <!-- Interface Operational Automation Script -->
-    <script>
-        const loginScreen = document.getElementById('loginScreen');
-        const customerScreen = document.getElementById('customerScreen');
-        const ownerScreen = document.getElementById('ownerScreen');
-        const appNavbar = document.getElementById('appNavbar');
+    <!-- Live Points Scoreboard Tracker -->
+    <div style="background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%); border-radius: 20px; padding: 25px; color: #ffffff; text-align: center; box-shadow: 0 8px 20px rgba(2,132,199,0.3); margin-bottom: 20px;">
+        <p style="margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.9;">Your Accumulated Balance</p>
+        <h1 id="customerPointsDisplay" style="margin: 10px 0; font-size: 42px; font-weight: 900; letter-spacing: -1px;">0 <span style="font-size: 18px; font-weight: 500;">Points</span></h1>
+        
+        <!-- Live Target Message Box -->
+        <div style="background: rgba(255,255,255,0.15); padding: 10px 15px; border-radius: 10px; margin-top: 10px; font-size: 12px; font-weight: 600;" id="targetStatusText">
+            Login to see your target status!
+        </div>
+    </div>
 
+    <!-- Unique Dynamic Barcode Section -->
+    <div id="barcodeCard" style="background: #ffffff; border-radius: 20px; padding: 25px; text-align: center; box-shadow: 0 4px 15px rgba(227,242,253,0.5);">
+        <p style="margin: 0 0 15px 0; font-size: 13px; font-weight: 700; color: #475569;">SHOW THIS BARCODE AT COUNTER</p>
+        
+        <!-- Barcode Graphic Layout -->
+        <div style="background: #F8FAFC; padding: 20px; border-radius: 12px; display: inline-block; width: 100%; box-sizing: border-box;">
+            <div id="barcodeGraphic" style="font-size: 32px; font-weight: bold; letter-spacing: 5px; color: #000000; margin-bottom: 5px; border: 2px dashed #0284C7; padding: 10px;">|||| | |||| | ||</div>
+            <div id="barcodeStringLabel" style="font-size: 12px; font-weight: 700; color: #64748B; letter-spacing: 2px;">FAIZ-0000</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // URL switch logic to test Admin vs Customer Screen easily
+    const urlParams = new URLSearchParams(window.location.search);
+    const viewMode = urlParams.get('view');
+
+    if (viewMode === 'admin') {
+        document.getElementById('ownerScreen').style.display = 'block';
+        document.getElementById('customerScreen').style.display = 'none';
+    } else {
+        document.getElementById('ownerScreen').style.display = 'none';
+        document.getElementById('customerScreen').style.display = 'block';
+    }
+            // ==========================================
+        // 6. GOOGLE SIGN-IN & LIVE DATABASE SYNC
+        // ==========================================
+        
+        // Google Sign-In Functionality Setup
         document.getElementById('googleLoginBtn').addEventListener('click', () => {
-            loginScreen.classList.add('hidden');
-            customerScreen.classList.remove('hidden');
-            appNavbar.classList.remove('hidden');
-        });
+            // Manually testing ke liye hum prompt use kar rhe hain jab tak aap firebase config na dalein
+            let fakeEmail = prompt("Testing Account: Apna Google Email ID dalein:", "customer@gmail.com");
+            
+            if (fakeEmail && fakeEmail.includes('@')) {
+                let cleanUsername = fakeEmail.split('@')[0];
+                let generatedBarcode = "FAIZ-" + cleanUsername.toUpperCase();
 
-        document.getElementById('navTab1').addEventListener('click', () => {
-            customerScreen.classList.remove('hidden');
-            ownerScreen.classList.add('hidden');
-            document.getElementById('navTab1').className = "text-sky-600 font-bold text-xs flex flex-col items-center gap-0.5";
-            document.getElementById('navTab2').className = "text-slate-400 font-medium text-xs flex flex-col items-center gap-0.5";
-        });
+                // UI components update karein login ke baad
+                document.getElementById('googleAuthContainer').style.display = 'none';
+                document.getElementById('customerProfileArea').style.display = 'block';
+                document.getElementById('customerWelcomeName').innerText = "Welcome, " + cleanUsername.toUpperCase();
+                document.getElementById('customerEmailText').innerText = fakeEmail;
+                
+                // Customer ka unique barcode set karein screen par
+                document.getElementById('barcodeStringLabel').innerText = generatedBarcode;
+                document.getElementById('barcodeGraphic').innerText = `|| | ${generatedBarcode} | ||`;
 
-        document.getElementById('navTab2').addEventListener('click', () => {
-            customerScreen.classList.add('hidden');
-            ownerScreen.classList.remove('hidden');
-            document.getElementById('navTab1').className = "text-slate-400 font-medium text-xs flex flex-col items-center gap-0.5";
-            document.getElementById('navTab2').className = "text-sky-600 font-bold text-xs flex flex-col items-center gap-0.5";
+                // Agar ye naya customer database me nahi hai, toh account generate karein
+                if (!customerDatabase[generatedBarcode]) {
+                    customerDatabase[generatedBarcode] = {
+                        points: 0,
+                        history: []
+                    };
+                    localStorage.setItem('faiz_medical_db', JSON.stringify(customerDatabase));
+                }
+
+                // Balance display data load karein
+                let currentPoints = customerDatabase[generatedBarcode].points;
+                document.getElementById('customerPointsDisplay').innerHTML = `${currentPoints} <span style="font-size: 18px; font-weight: 500;">Points</span>`;
+                
+                // Real-time target text logic handler
+                let targetText = document.getElementById('targetStatusText');
+                if (currentPoints < 5000) {
+                    targetText.innerText = `Smartphone ke liye ${5000 - currentPoints} points aur chahiye!`;
+                } else if (currentPoints >= 5000 && currentPoints < 10000) {
+                    targetText.innerText = `🎉 Smartphone Eligible! Laptop ke liye ${10000 - currentPoints} points aur chahiye!`;
+                } else {
+                    targetText.innerText = `🎉 Mubarak ho! Aap Laptop (₹25,000) ke liye eligible hain!`;
+                }
+
+                alert("✅ Google Account Synced Successfully!");
+            } else {
+                alert("❌ Invalid Google Email ID!");
+            }
         });
-    </script>
+</script>
 </body>
 </html>
