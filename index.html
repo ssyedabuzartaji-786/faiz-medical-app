@@ -308,69 +308,180 @@
     </div>
 </div>
 
+5000 - currentPoints} points aur chahiye!`
 <script>
-    // URL switch logic to test Admin vs Customer Screen easily
+    // Global App Engine Config & Variables
+    let config = {
+        points200: 10,
+        points1000: 100,
+        phoneTarget: 5000,
+        laptopTarget: 10000
+    };
+
+    // Database Initialize (LocalStorage)
+    let customerDatabase = JSON.parse(localStorage.getItem('faiz_medical_db')) || {};
+    let currentActiveUser = null;
+
+    // URL Logic Engine to Router Admin vs Customer Screens
     const urlParams = new URLSearchParams(window.location.search);
     const viewMode = urlParams.get('view');
 
-    if (viewMode === 'admin') {
-        document.getElementById('ownerScreen').style.display = 'block';
-        document.getElementById('customerScreen').style.display = 'none';
-    } else {
-        document.getElementById('ownerScreen').style.display = 'none';
-        document.getElementById('customerScreen').style.display = 'block';
-    }
-            // ==========================================
-        // 6. GOOGLE SIGN-IN & LIVE DATABASE SYNC
-        // ==========================================
-        
-        // Google Sign-In Functionality Setup
-        document.getElementById('googleLoginBtn').addEventListener('click', () => {
-            // Manually testing ke liye hum prompt use kar rhe hain jab tak aap firebase config na dalein
-            let fakeEmail = prompt("Testing Account: Apna Google Email ID dalein:", "customer@gmail.com");
-            
-            if (fakeEmail && fakeEmail.includes('@')) {
-                let cleanUsername = fakeEmail.split('@')[0];
-                let generatedBarcode = "FAIZ-" + cleanUsername.toUpperCase();
+    // UI Routing Navigation System Controller
+    function applyAppRouteView() {
+        const loginScr = document.getElementById('loginScreen');
+        const custScr = document.getElementById('customerScreen');
+        const ownerScr = document.getElementById('ownerScreen');
 
-                // UI components update karein login ke baad
-                document.getElementById('googleAuthContainer').style.display = 'none';
-                document.getElementById('customerProfileArea').style.display = 'block';
-                document.getElementById('customerWelcomeName').innerText = "Welcome, " + cleanUsername.toUpperCase();
-                document.getElementById('customerEmailText').innerText = fakeEmail;
-                
-                // Customer ka unique barcode set karein screen par
-                document.getElementById('barcodeStringLabel').innerText = generatedBarcode;
-                document.getElementById('barcodeGraphic').innerText = `|| | ${generatedBarcode} | ||`;
-
-                // Agar ye naya customer database me nahi hai, toh account generate karein
-                if (!customerDatabase[generatedBarcode]) {
-                    customerDatabase[generatedBarcode] = {
-                        points: 0,
-                        history: []
-                    };
-                    localStorage.setItem('faiz_medical_db', JSON.stringify(customerDatabase));
-                }
-
-                // Balance display data load karein
-                let currentPoints = customerDatabase[generatedBarcode].points;
-                document.getElementById('customerPointsDisplay').innerHTML = `${currentPoints} <span style="font-size: 18px; font-weight: 500;">Points</span>`;
-                
-                // Real-time target text logic handler
-                let targetText = document.getElementById('targetStatusText');
-                if (currentPoints < 5000) {
-                    targetText.innerText = `Smartphone ke liye ${5000 - currentPoints} points aur chahiye!`;
-                } else if (currentPoints >= 5000 && currentPoints < 10000) {
-                    targetText.innerText = `🎉 Smartphone Eligible! Laptop ke liye ${10000 - currentPoints} points aur chahiye!`;
-                } else {
-                    targetText.innerText = `🎉 Mubarak ho! Aap Laptop (₹25,000) ke liye eligible hain!`;
-                }
-
-                alert("✅ Google Account Synced Successfully!");
+        if (viewMode === 'admin') {
+            if(loginScr) loginScr.style.display = 'none';
+            if(custScr) custScr.style.display = 'none';
+            if(ownerScr) ownerScr.style.display = 'block';
+            switchAdminTab('billing');
+        } else {
+            if(ownerScr) ownerScr.style.display = 'none';
+            if (!currentActiveUser) {
+                if(loginScr) loginScr.style.display = 'block';
+                if(custScr) custScr.style.display = 'none';
             } else {
-                alert("❌ Invalid Google Email ID!");
+                if(loginScr) loginScr.style.display = 'none';
+                if(custScr) {
+                    custScr.style.display = 'block';
+                    custScr.classList.remove('hidden');
+                }
+                updateCustomerDashboardView(currentActiveUser);
             }
+        }
+    }
+
+    // 1. GOOGLE SIGN-IN INTERACTION HANDLING ENGINE
+    const executeGoogleAuthLogin = () => {
+        let fakeEmail = prompt("Testing Mode: Apna Google Email ID enter karein:", "customer@gmail.com");
+        
+        if (fakeEmail && fakeEmail.includes('@')) {
+            let cleanUsername = fakeEmail.split('@')[0].toUpperCase();
+            let generatedBarcode = "FAIZ-" + cleanUsername;
+            currentActiveUser = generatedBarcode;
+
+            // Database mapping profile configuration tracker
+            if (!customerDatabase[generatedBarcode]) {
+                customerDatabase[generatedBarcode] = {
+                    points: 0,
+                    name: cleanUsername,
+                    email: fakeEmail,
+                    history: []
+                };
+                localStorage.setItem('faiz_medical_db', JSON.stringify(customerDatabase));
+            }
+
+            // Sync user states into views
+            document.getElementById('customerWelcomeName').innerText = "Welcome, " + cleanUsername;
+            document.getElementById('customerEmailText').innerText = fakeEmail;
+            document.getElementById('barcodeStringLabel').innerText = generatedBarcode;
+            document.getElementById('barcodeGraphic').innerText = `|| | ${generatedBarcode} | ||`;
+
+            applyAppRouteView();
+            alert("✅ Account Synchronized Successfully!");
+        } else if(fakeEmail) {
+            alert("❌ Kripya valid email ID enter karein!");
+        }
+    };
+
+    // 2. LIVE DASHBOARD POINTS CALCULATOR VIEW RE-RENDERER
+    function updateCustomerDashboardView(customerId) {
+        const userData = customerDatabase[customerId];
+        if (!userData) return;
+
+        const totalPoints = userData.points;
+        const ptsDisp = document.getElementById('customerPointsDisplay');
+        const targetTxt = document.getElementById('targetStatusText');
+
+        if(ptsDisp) ptsDisp.innerHTML = `${totalPoints} <span style="font-size: 18px; font-weight: 500;">Points</span>`;
+
+        if (targetTxt) {
+            if (totalPoints < config.phoneTarget) {
+                targetTxt.innerText = `Smartphone ke liye ${config.phoneTarget - totalPoints} points aur chahiye!`;
+            } else if (totalPoints >= config.phoneTarget && totalPoints < config.laptopTarget) {
+                targetTxt.innerText = `🎉 Smartphone Target Achieved! Laptop ke liye ${config.laptopTarget - totalPoints} points aur chahiye!`;
+            } else {
+                targetTxt.innerText = `🎉 Mubarak ho! Aap Laptop (₹25,000 Reward) ke liye eligible hain!`;
+            }
+        }
+    }
+
+    // 3. STORE OWNER BILLING ENGINE & SCAN POINT LOGIC
+    if(document.getElementById('addPointsBtn')) {
+        document.getElementById('addPointsBtn').addEventListener('click', () => {
+            const customerId = document.getElementById('scanInput').value.trim().toUpperCase();
+            const amount = parseInt(document.getElementById('amountInput').value) || 0;
+
+            if (!customerId || amount <= 0) {
+                alert("❌ Customer ID aur Bill Amount sahi dalein!");
+                return;
+            }
+
+            // Core Points Logic Calculations Engine
+            let pointsFrom1000 = Math.floor(amount / 1000) * config.points1000;
+            let remainingAmount = amount % 1000;
+            let pointsFrom200 = Math.floor(remainingAmount / 200) * config.points200;
+            let totalPointsGenerated = pointsFrom1000 + pointsFrom200;
+
+            if (!customerDatabase[customerId]) {
+                customerDatabase[customerId] = {
+                    points: 0,
+                    name: customerId.replace("FAIZ-", ""),
+                    email: "walkin_customer@store.com",
+                    history: []
+                };
+            }
+
+            customerDatabase[customerId].points += totalPointsGenerated;
+            customerDatabase[customerId].history.push({
+                date: new Date().toLocaleDateString(),
+                amount: amount,
+                pointsAdded: totalPointsGenerated
+            });
+
+            localStorage.setItem('faiz_medical_db', JSON.stringify(customerDatabase));
+            
+            alert(`✅ Added ${totalPointsGenerated} Points successfully!\nTotal points profile structural count: ${customerDatabase[customerId].points}`);
+            
+            document.getElementById('scanInput').value = "";
+            document.getElementById('amountInput').value = "";
         });
+    }
+
+    // 4. ADMIN INTERFACE SCREEN TAB TOGGLE UTILITIES
+    function switchAdminTab(tabName) {
+        const billPanel = document.getElementById('billingPanel');
+        const setPanel = document.getElementById('settingsPanel');
+        
+        // Settings elements fallbacks if container is outside standard tree
+        const fallbackSet = document.querySelector('div[style*="background: #ffffff"][style*="border-radius: 24px"]');
+
+        if (tabName === 'billing') {
+            if(billPanel) billPanel.style.display = 'block';
+            if(setPanel) setPanel.style.display = 'none';
+            if(fallbackSet && !setPanel) fallbackSet.style.display = 'none';
+        } else if (tabName === 'settings') {
+            if(billPanel) billPanel.style.display = 'none';
+            if(setPanel) setPanel.style.display = 'block';
+            if(fallbackSet && !setPanel) fallbackSet.style.display = 'block';
+        }
+    }
+
+    function logoutAdmin() {
+        alert("Admin Panel logged out.");
+        window.location.search = ""; // Redirect to customer landing dashboard layout
+    }
+
+    // Bind Event Watchers safely after DOM compilation load completes
+    window.addEventListener('DOMContentLoaded', () => {
+        const googleLoginBtn = document.getElementById('googleLoginBtn');
+        if(googleLoginBtn) {
+            googleLoginBtn.onclick = executeGoogleAuthLogin;
+        }
+        applyAppRouteView();
+    });
 </script>
 </body>
 </html>
