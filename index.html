@@ -1,6 +1,203 @@
 <!DOCTYPE html>
-<html>
-<body>
-    <h1>Faiz Medical Store App Ready</h1>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faiz Medical Store</title>
+    <script src="jsdelivr.net"></script>
+</head>
+<body class="bg-white text-slate-800 font-sans">
+    <div class="max-w-md mx-auto min-h-screen border-x border-slate-200 flex flex-col justify-between">
+        
+        <!-- HEADER START -->
+        <header class="bg-sky-100 text-sky-800 p-4 text-center border-b border-sky-200 shadow-sm">
+            <h1 class="text-xl font-black tracking-widest uppercase">FAIZ MEDICAL STORE</h1>
+            <p class="text-[10px] font-bold tracking-wider text-sky-600 mt-0.5">LOYALTY & REWARDS APP</p>
+        </header>
+        <!-- HEADER END -->
+                <!-- MAIN CONTENT AREA START -->
+        <main class="flex-1 p-6 flex flex-col items-center justify-center text-center">
+            
+            <!-- LOGIN SCREEN (Light Blue & White Theme) -->
+            <div id="loginScreen" class="w-full max-w-sm bg-slate-50 border border-sky-100 rounded-3xl p-6 shadow-sm flex flex-col items-center">
+                <!-- Lock Icon Background -->
+                <div class="w-20 h-20 bg-sky-50 rounded-full flex items-center justify-center mb-5 border border-sky-100">
+                    <svg class="w-10 h-10 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 2 0 002-2v-6a2 2 2 0 00-2-2H6a2 2 2 0 00-2 2v6a2 2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                </div>
+                
+                <h2 class="text-xl font-black text-slate-800 tracking-tight">FAIZ LOYALTY PROGRAM</h2>
+                <p class="text-xs text-slate-400 mt-1 mb-6 max-w-[240px]">Apne points jodna aur smartphone/laptop gifts jeetne ke liye sign in karein.</p>
+                
+                <!-- Google Login Button (Rounded & Sleek) -->
+                <button id="googleLoginBtn" class="w-full flex items-center justify-center gap-3 bg-white border border-slate-200 text-slate-700 font-bold py-3.5 px-4 rounded-2xl shadow-sm hover:bg-slate-50 active:scale-95 transition-all text-sm">
+                    <img src="gstatic.com" alt="Google" class="w-5 h-5">
+                    Continue with Google
+                </button>
+            </div>
+                        <!-- CUSTOMER DASHBOARD (Hidden by Default) -->
+            <div id="customerScreen" class="hidden space-y-6 w-full">
+                <!-- Points Card: Sky Blue Gradient -->
+                <div class="bg-gradient-to-br from-sky-400 to-sky-600 text-white rounded-3xl p-6 shadow-lg shadow-sky-100 relative overflow-hidden text-left">
+                    <p class="text-xs uppercase font-semibold tracking-wider text-sky-100 mb-1">Your Total Balance</p>
+                    <div class="flex items-baseline gap-2 mb-4">
+                        <span id="customerPoints" class="text-5xl font-black tracking-tight">0</span>
+                        <span class="text-lg font-medium text-sky-100">Points</span>
+                    </div>
+                    <div class="border-t border-sky-300/40 pt-3 flex justify-between text-xs text-sky-100">
+                        <span id="customerName">Loading...</span>
+                        <span id="customerEmail">loading@gmail.com</span>
+                    </div>
+                </div>
+
+                <!-- QR Code Block for Scanning -->
+                <div class="bg-slate-50 border border-slate-100 rounded-2xl p-6 text-center shadow-inner">
+                    <p class="text-sm font-bold text-slate-700 mb-4">Show this Barcode to Owner</p>
+                    <div class="bg-white p-4 inline-block rounded-xl shadow-sm mx-auto border border-slate-200">
+                        <div id="qrcode" class="w-48 h-48 bg-slate-100 flex items-center justify-center rounded-lg border-2 border-dashed border-slate-300 text-slate-400 font-bold text-xs">
+                            [ Barcode Display Area ]
+                        </div>
+                    </div>
+                    <p id="barcodeIdText" class="text-xs font-mono text-slate-400 mt-3 tracking-widest">ID: FAIZ-XXXXX</p>
+                </div>
+
+                <!-- Active Milestones Progress -->
+                <div class="space-y-4 text-left">
+                    <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">Active Targets</h3>
+                    
+                    <!-- Smartphone: 5000 Pts -->
+                    <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm">
+                        <div class="flex justify-between items-center mb-2">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">₹15,000 Smartphone</h4>
+                                <p class="text-xs text-slate-400">Target: <span id="targetPhoneText">5000</span> pts</p>
+                            </div>
+                            <span id="phoneStatus" class="text-xs font-bold bg-amber-50 text-amber-600 px-2.5 py-1 rounded-full">In Progress</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                            <div id="phoneProgress" class="bg-sky-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Laptop: 10000 Pts -->
+                    <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm">
+                        <div class="flex justify-between items-center mb-2">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">₹25,000 Laptop</h4>
+                                <p class="text-xs text-slate-400">Target: <span id="targetLaptopText">10000</span> pts</p>
+                            </div>
+                            <span id="laptopStatus" class="text-xs font-bold bg-slate-100 text-slate-400 px-2.5 py-1 rounded-full">Locked</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                            <div id="laptopProgress" class="bg-slate-300 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                        <!-- OWNER DASHBOARD (Hidden by Default) -->
+            <div id="ownerScreen" class="hidden space-y-6 w-full">
+                <!-- Admin Header Banner -->
+                <div class="bg-slate-950 text-white rounded-3xl p-5 shadow-lg flex justify-between items-center text-left">
+                    <div>
+                        <h2 class="text-base font-black tracking-wide">Owner Admin Panel</h2>
+                        <p class="text-[10px] text-slate-400">Faiz Medical Management System</p>
+                    </div>
+                </div>
+
+                <!-- Scanner & Bill Processing Unit -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4 text-left">
+                    <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Scan Customer Barcode</h3>
+                    
+                    <!-- Digital Scanner Interface UI -->
+                    <div class="w-full h-40 bg-slate-900 rounded-xl flex flex-col items-center justify-center relative overflow-hidden text-white border border-slate-800">
+                        <span class="text-[11px] text-slate-400 font-medium">Camera Interface Ready</span>
+                        <div class="absolute left-0 right-0 top-1/2 h-0.5 bg-sky-400 shadow-md shadow-sky-400 animate-pulse"></div>
+                    </div>
+
+                    <!-- Manual Entries -->
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Customer Barcode ID</label>
+                            <input type="text" id="scanInput" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3 py-2.5 text-xs font-mono focus:outline-none focus:border-sky-500" placeholder="Scan or enter identifier">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Purchase Amount (₹)</label>
+                            <input type="number" id="amountInput" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3 py-2.5 text-xs font-bold focus:outline-none focus:border-sky-500" placeholder="E.g. 200 or 1000">
+                        </div>
+                        <button id="addPointsBtn" class="w-full bg-sky-500 text-white font-bold py-3 rounded-xl shadow-md text-xs hover:bg-sky-600 active:scale-95 transition-all">
+                            Add Points & Update Database
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rewards Configuration Panel -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4 text-left">
+                    <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Modify Reward System Config</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Pts for ₹200</label>
+                            <input type="number" id="config200" class="w-full bg-white border border-slate-200 rounded-xl p-2 text-xs font-black text-center" value="10">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Pts for ₹1000</label>
+                            <input type="number" id="config1000" class="w-full bg-white border border-slate-200 rounded-xl p-2 text-xs font-black text-center" value="100">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Phone Target</label>
+                            <input type="number" id="configPhone" class="w-full bg-white border border-slate-200 rounded-xl p-2 text-xs font-black text-center" value="5000">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Laptop Target</label>
+                            <input type="number" id="configLaptop" class="w-full bg-white border border-slate-200 rounded-xl p-2 text-xs font-black text-center" value="10000">
+                        </div>
+                    </div>
+                    <button id="saveConfigBtn" class="w-full bg-slate-900 text-white font-bold py-2 rounded-xl text-xs hover:bg-slate-800 active:scale-95 transition-all">
+                        Update Target System
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Navigation Footer (Sticky Bottom) -->
+        <footer id="appNavbar" class="hidden border-t border-slate-200 grid grid-cols-2 text-center py-2 bg-slate-50">
+            <button id="navTab1" class="text-sky-600 font-bold text-xs flex flex-col items-center gap-0.5">
+                <span class="text-sm">👤</span>
+                <span>Customer Space</span>
+            </button>
+            <button id="navTab2" class="text-slate-400 font-medium text-xs flex flex-col items-center gap-0.5">
+                <span class="text-sm">⚙️</span>
+                <span>Owner Panel</span>
+            </button>
+        </footer>
+
+    </div>
+
+    <!-- Interface Operational Automation Script -->
+    <script>
+        const loginScreen = document.getElementById('loginScreen');
+        const customerScreen = document.getElementById('customerScreen');
+        const ownerScreen = document.getElementById('ownerScreen');
+        const appNavbar = document.getElementById('appNavbar');
+
+        document.getElementById('googleLoginBtn').addEventListener('click', () => {
+            loginScreen.classList.add('hidden');
+            customerScreen.classList.remove('hidden');
+            appNavbar.classList.remove('hidden');
+        });
+
+        document.getElementById('navTab1').addEventListener('click', () => {
+            customerScreen.classList.remove('hidden');
+            ownerScreen.classList.add('hidden');
+            document.getElementById('navTab1').className = "text-sky-600 font-bold text-xs flex flex-col items-center gap-0.5";
+            document.getElementById('navTab2').className = "text-slate-400 font-medium text-xs flex flex-col items-center gap-0.5";
+        });
+
+        document.getElementById('navTab2').addEventListener('click', () => {
+            customerScreen.classList.add('hidden');
+            ownerScreen.classList.remove('hidden');
+            document.getElementById('navTab1').className = "text-slate-400 font-medium text-xs flex flex-col items-center gap-0.5";
+            document.getElementById('navTab2').className = "text-sky-600 font-bold text-xs flex flex-col items-center gap-0.5";
+        });
+    </script>
 </body>
 </html>
